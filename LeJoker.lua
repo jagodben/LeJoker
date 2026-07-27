@@ -57,6 +57,15 @@ function SMODS.INIT.LeJoker()
 
     lejoker:register()
 
+    -- Optional Balatro Stats integration (inert when that mod isn't installed)
+    if BalatroStats and BalatroStats.register then
+        BalatroStats.register('j_lejoker', {
+            fmt = 'xmult',
+            field = {'extra', 'current_Xmult'},
+            min = 1,
+        })
+    end
+
     SMODS.Sprite:new("j_lejoker", SMODS.findModByID(MOD_ID).path, "j_lejoker.png", 71, 95, "asset_atli"):register()
 
     local generate_UIBox_ability_tableref = Card.generate_UIBox_ability_table
